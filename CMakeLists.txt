@@ -11,6 +11,9 @@ endif()
 option(PTH_READER_BUILD_TESTS "Build standalone pth_reader unit tests" ${PROJECT_IS_TOP_LEVEL})
 
 add_library(pth_reader STATIC
+  src/zip_archive.cpp
+  src/tensor_materialize.cpp
+  src/pickle_vm.cpp
   src/pth_reader.cpp
 )
 add_library(pth_reader::pth_reader ALIAS pth_reader)
@@ -22,9 +25,12 @@ set_target_properties(pth_reader PROPERTIES
   CXX_EXTENSIONS OFF
 )
 
-target_include_directories(pth_reader PUBLIC
-  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-  $<INSTALL_INTERFACE:include>
+target_include_directories(pth_reader
+  PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>
+  PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/src"
 )
 
 if(MSVC)
